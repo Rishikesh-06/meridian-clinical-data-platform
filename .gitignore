@@ -1,0 +1,45 @@
+# Raw clinical datasets — NEVER commit or upload
+dataset/
+**/dataset/
+coherent-clinical-data-csv/
+*.zip
+
+# Secret keys & local environment — NEVER commit
+.secrets/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Generated databases & private audit outputs — NEVER commit
+output/private/
+output/research/
+output/logs/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary proposal intermediate PNG assets
+submission/_proposal_assets/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend artifacts
+frontend/node_modules/
+frontend/dist/
+node_modules/
+*.tsbuildinfo
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db

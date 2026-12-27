@@ -1,0 +1,91 @@
+{
+  "research_question_id": "RQ-01",
+  "generated_at_utc": "2026-12-27T16:27:33.845645+00:00",
+  "schema_sufficiency": {
+    "sufficient": true,
+    "required_tables_verified": [
+      "conditions",
+      "medications",
+      "observations",
+      "patients"
+    ],
+    "forbidden_pii_columns_present": 0,
+    "fk_orphans": {
+      "conditions": 0,
+      "medications": 0,
+      "observations": 0
+    },
+    "age_strategy": "precomputed is_adult_at_start boolean from exact calendar math (no birthdate exposed)",
+    "date_strategy": "literal YYYY-MM-DD DATE columns allow strict obs_date > first_metformin_date check",
+    "metformin_strategy": "normalized generic_name ingredient token match (handles combination medications)"
+  },
+  "clinical_definitions": {
+    "diabetes_snomed_code": "44054006",
+    "hba1c_loinc_code": "4548-4",
+    "hba1c_unit": "%",
+    "hba1c_operator": ">",
+    "hba1c_threshold": 5.7,
+    "metformin_matching": "normalized generic ingredient token (includes combination medications)",
+    "timing_rule": "obs_date > first_metformin_date (strictly later calendar day)",
+    "age_rule": "exact completed calendar years >= 18 on first_metformin_date"
+  },
+  "final_eligible_patients": 66,
+  "duckdb_sql": {
+    "engine": "duckdb_sql",
+    "elapsed_seconds": 0.4096,
+    "funnel": {
+      "total_patients": 3539,
+      "t2d_patients": 382,
+      "metformin_patients": 215,
+      "t2d_and_metformin_patients": 215,
+      "adult_t2d_metformin_patients": 215,
+      "adult_t2d_metformin_any_hba1c_after": 206,
+      "final_eligible_patients": 66,
+      "qualifying_hba1c_observations": 658
+    }
+  },
+  "pandas_independent": {
+    "engine": "pandas_independent",
+    "elapsed_seconds": 0.7006,
+    "funnel": {
+      "total_patients": 3539,
+      "t2d_patients": 382,
+      "metformin_patients": 215,
+      "t2d_and_metformin_patients": 215,
+      "adult_t2d_metformin_patients": 215,
+      "adult_t2d_metformin_any_hba1c_after": 206,
+      "final_eligible_patients": 66,
+      "qualifying_hba1c_observations": 658
+    }
+  },
+  "dual_engine_comparison": {
+    "all_checks_match": true,
+    "final_count_matches": true,
+    "eligible_patient_set_matches": true,
+    "intermediate_funnel_matches": true,
+    "first_metformin_dates_match": true,
+    "age_eligibility_matches": true,
+    "set_symmetric_difference_size": 0
+  },
+  "sensitivity_and_boundaries": {
+    "metformin_code_860975_patients": 215,
+    "metformin_generic_ingredient_patients": 215,
+    "metformin_combination_rows": 0,
+    "hba1c_obs_exactly_5_7_after_start": 124,
+    "hba1c_obs_gt_5_7_same_day": 17,
+    "patients_if_threshold_were_gte_5_7": 68,
+    "patients_if_same_day_were_included": 70,
+    "metformin_post_death_flagged_rows": 1,
+    "hba1c_post_death_flagged_rows": 0,
+    "t2d_missing_start_date_rows": 0,
+    "med_missing_start_date_rows": 0,
+    "hba1c_missing_obs_date_rows": 0
+  },
+  "limitations": [
+    "Threshold strictly > 5.7% excludes exact 5.7% observations per clinical specification.",
+    "Same-day HbA1c observations are excluded because calendar dates do not establish pre- vs post-dose order.",
+    "Missing or invalid clinical dates are rejected during ingestion or filtered with IS NOT NULL guards.",
+    "Post-death timezone-boundary records are retained and explicitly flagged rather than silently removed.",
+    "Descriptive observational count only; zero causal claims about metformin effectiveness."
+  ]
+}

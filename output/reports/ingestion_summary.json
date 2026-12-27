@@ -1,0 +1,66 @@
+{
+  "run_id": "ing_9951d1817a0e",
+  "run_timestamp_utc": "2026-12-27T14:35:13.514232+00:00",
+  "reference_date": "2026-12-27",
+  "staging_db_path": "C:\\Users\\gurra\\OneDrive\\Desktop\\ClinicalDataPlatform\\output\\private\\staging.duckdb",
+  "tables": {
+    "patients": {
+      "table_name": "patients",
+      "filename": "patients.csv",
+      "source_rows": 3539,
+      "valid_rows": 3539,
+      "rejected_rows": 0,
+      "deduplicated_rows": 0,
+      "malformed_rows": 0,
+      "extra_columns_ignored": [],
+      "rejection_counts_by_reason": {},
+      "reconciled": true
+    },
+    "conditions": {
+      "table_name": "conditions",
+      "filename": "conditions.csv",
+      "source_rows": 35874,
+      "valid_rows": 35874,
+      "rejected_rows": 0,
+      "deduplicated_rows": 0,
+      "malformed_rows": 0,
+      "extra_columns_ignored": [],
+      "rejection_counts_by_reason": {},
+      "reconciled": true
+    },
+    "medications": {
+      "table_name": "medications",
+      "filename": "medications.csv",
+      "source_rows": 371210,
+      "valid_rows": 371140,
+      "rejected_rows": 70,
+      "deduplicated_rows": 0,
+      "malformed_rows": 0,
+      "extra_columns_ignored": [],
+      "rejection_counts_by_reason": {
+        "STOP_BEFORE_START": 70
+      },
+      "reconciled": true
+    },
+    "observations": {
+      "table_name": "observations",
+      "filename": "observations.csv",
+      "source_rows": 1480409,
+      "valid_rows": 1479160,
+      "rejected_rows": 0,
+      "deduplicated_rows": 1249,
+      "malformed_rows": 0,
+      "extra_columns_ignored": [],
+      "rejection_counts_by_reason": {
+        "EXACT_DUPLICATE": 1249
+      },
+      "reconciled": true
+    }
+  },
+  "warnings": [],
+  "total_source_rows": 1891032,
+  "total_valid_rows": 1889713,
+  "total_rejected_rows": 70,
+  "total_deduplicated_rows": 1249,
+  "all_tables_reconciled": true
+}

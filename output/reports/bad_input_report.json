@@ -1,0 +1,56 @@
+{
+  "generated_at_utc": "2026-12-27T17:08:45.214056+00:00",
+  "total_scenarios": 6,
+  "passed_scenarios": 6,
+  "all_passed": true,
+  "scenarios": [
+    {
+      "scenario_id": "BI-01",
+      "name": "Wrong Laboratory Unit",
+      "input": "HbA1c (LOINC 4548-4) with VALUE=48, UNITS='mg/dL' (expected '%')",
+      "expected": "Rejected with UNEXPECTED_LAB_UNIT; excluded from normalized observations",
+      "actual": "rejected_reasons=['UNEXPECTED_LAB_UNIT'], valid_obs_kept=1",
+      "passed": true
+    },
+    {
+      "scenario_id": "BI-02",
+      "name": "Impossible Calendar Date & STOP_BEFORE_START",
+      "input": "Condition START='2021-02-30' and Medication STOP ('2021-06-05') < START ('2021-06-10')",
+      "expected": "Both rejected with INVALID_DATE and STOP_BEFORE_START without crashing",
+      "actual": "conditions_rejected={'INVALID_DATE': 1}, medications_rejected={'STOP_BEFORE_START': 1}",
+      "passed": true
+    },
+    {
+      "scenario_id": "BI-03",
+      "name": "Unknown Patient Reference (Orphan FK)",
+      "input": "Condition and Observation referencing synthetic non-existent PATIENT UUID",
+      "expected": "Both rejected with UNKNOWN_PATIENT; zero orphan rows admitted",
+      "actual": "conditions_unknown_patient=1, observations_unknown_patient=1",
+      "passed": true
+    },
+    {
+      "scenario_id": "BI-04",
+      "name": "Singling-Out / Small-Cell Query",
+      "input": "Rare diagnosis 427089005 (n=1) AND extra field {'patient_id': 'probe'}",
+      "expected": "Rare query suppressed with count=null; patient_id field rejected with HTTP 422",
+      "actual": "rare_suppressed=True, rare_count=None, extra_field_status=422",
+      "passed": true
+    },
+    {
+      "scenario_id": "BI-05",
+      "name": "SQL Injection Attempt",
+      "input": "diagnosis_code=\"44054006' OR '1'='1\"",
+      "expected": "Rejected cleanly with HTTP 422; database intact",
+      "actual": "http_status=422",
+      "passed": true
+    },
+    {
+      "scenario_id": "BI-06",
+      "name": "Missing Required CSV File",
+      "input": "Data directory missing observations.csv",
+      "expected": "Pipeline aborts cleanly with explicit IngestionError and no partial publish",
+      "actual": "Aborted cleanly: MISSING_REQUIRED_FILE: Required file not found: C:\\Users\\gurra\\AppData\\Local\\Temp\\tmpd0kcjmoa\\data\\observations.csv",
+      "passed": true
+    }
+  ]
+}

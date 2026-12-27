@@ -1,0 +1,269 @@
+{
+  "run_id": "priv_5439b93da428",
+  "normalization_run_id": "norm_4cece6d50ea5",
+  "run_timestamp_utc": "2026-12-27T16:19:59.724810+00:00",
+  "reference_date": "2026-12-27",
+  "date_shifted": false,
+  "elapsed_seconds": 24.745,
+  "pseudonymization": {
+    "algorithm": "HMAC-SHA256",
+    "digest_hex_length": 64,
+    "domain_separation": [
+      "PAT:",
+      "ENC:",
+      "PAY:",
+      "ROW:",
+      "SHIFT:"
+    ],
+    "key_source": "file:.secrets/hmac_key (existing)",
+    "key_persisted_in_outputs": false,
+    "distinct_patients_tokenized": 3539,
+    "distinct_encounters_tokenized": 224643,
+    "distinct_payers_tokenized": 10,
+    "collisions_detected": 0
+  },
+  "dropped_direct_and_quasi_identifiers": {
+    "patients": [
+      "Id",
+      "SSN",
+      "DRIVERS",
+      "PASSPORT",
+      "PREFIX",
+      "FIRST",
+      "LAST",
+      "SUFFIX",
+      "MAIDEN",
+      "ADDRESS",
+      "CITY",
+      "COUNTY",
+      "ZIP",
+      "LAT",
+      "LON",
+      "BIRTHPLACE",
+      "BIRTHDATE",
+      "DEATHDATE",
+      "HEALTHCARE_EXPENSES",
+      "HEALTHCARE_COVERAGE"
+    ],
+    "medications": [
+      "BASE_COST",
+      "PAYER_COVERAGE",
+      "TOTALCOST"
+    ]
+  },
+  "research_table_row_counts": {
+    "patients": 3539,
+    "conditions": 35874,
+    "medications": 371140,
+    "observations": 1479160
+  },
+  "rare_cell_summary": {
+    "k_threshold": 10,
+    "distinct_condition_codes": 152,
+    "rare_condition_codes_lt_10": 19,
+    "distinct_medication_codes": 161,
+    "rare_medication_codes_lt_10": 46,
+    "race_group_patient_counts": {
+      "asian": 233,
+      "black": 316,
+      "other_or_native": 12,
+      "white": 2978
+    },
+    "note": "Rare diagnosis/medication codes (<10 patients) are hidden from API catalog options and suppressed on query."
+  },
+  "leak_scan": {
+    "passed": true,
+    "total_checks": 26,
+    "failed_checks": 0,
+    "total_hits": 0,
+    "findings": [
+      {
+        "check_name": "forbidden_columns",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "No forbidden PII or exact cost columns present."
+      },
+      {
+        "check_name": "pseudonym_token_format",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Verified PAT_/ENC_/PAY_ 64-hex HMAC-SHA256 format across all clinical tables."
+      },
+      {
+        "check_name": "regex_ssn",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 42 VARCHAR column(s) for SSN pattern."
+      },
+      {
+        "check_name": "regex_uuid",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 42 VARCHAR column(s) for raw UUID pattern."
+      },
+      {
+        "check_name": "hmac_secret_exposure",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 42 VARCHAR column(s) for HMAC secret hex."
+      },
+      {
+        "check_name": "raw_probe_raw_patient_id",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled raw_patient_id values in patients table."
+      },
+      {
+        "check_name": "raw_probe_ssn",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled ssn values in patients table."
+      },
+      {
+        "check_name": "raw_probe_drivers",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 198 sampled drivers values in patients table."
+      },
+      {
+        "check_name": "raw_probe_passport",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 194 sampled passport values in patients table."
+      },
+      {
+        "check_name": "raw_probe_full_name",
+        "target": "clinical_research.duckdb",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled full_name values in patients table."
+      },
+      {
+        "check_name": "regex_ssn",
+        "target": "output/reports/*.json",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 2 file(s) for SSN pattern."
+      },
+      {
+        "check_name": "regex_uuid",
+        "target": "output/reports/*.json",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 2 file(s) for raw UUID pattern."
+      },
+      {
+        "check_name": "hmac_secret_exposure",
+        "target": "output/reports/*.json",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 2 file(s) for HMAC secret hex."
+      },
+      {
+        "check_name": "raw_probe_raw_patient_id",
+        "target": "output/reports/*.json",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled raw_patient_id values in memory."
+      },
+      {
+        "check_name": "raw_probe_ssn",
+        "target": "output/reports/*.json",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled ssn values in memory."
+      },
+      {
+        "check_name": "raw_probe_drivers",
+        "target": "output/reports/*.json",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 198 sampled drivers values in memory."
+      },
+      {
+        "check_name": "raw_probe_passport",
+        "target": "output/reports/*.json",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 194 sampled passport values in memory."
+      },
+      {
+        "check_name": "raw_probe_full_name",
+        "target": "output/reports/*.json",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled full_name values in memory."
+      },
+      {
+        "check_name": "regex_ssn",
+        "target": "output/logs/*.jsonl",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 1 file(s) for SSN pattern."
+      },
+      {
+        "check_name": "regex_uuid",
+        "target": "output/logs/*.jsonl",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 1 file(s) for raw UUID pattern."
+      },
+      {
+        "check_name": "hmac_secret_exposure",
+        "target": "output/logs/*.jsonl",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Scanned 1 file(s) for HMAC secret hex."
+      },
+      {
+        "check_name": "raw_probe_raw_patient_id",
+        "target": "output/logs/*.jsonl",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled raw_patient_id values in memory."
+      },
+      {
+        "check_name": "raw_probe_ssn",
+        "target": "output/logs/*.jsonl",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled ssn values in memory."
+      },
+      {
+        "check_name": "raw_probe_drivers",
+        "target": "output/logs/*.jsonl",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 198 sampled drivers values in memory."
+      },
+      {
+        "check_name": "raw_probe_passport",
+        "target": "output/logs/*.jsonl",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 194 sampled passport values in memory."
+      },
+      {
+        "check_name": "raw_probe_full_name",
+        "target": "output/logs/*.jsonl",
+        "hit_count": 0,
+        "passed": true,
+        "detail": "Checked 200 sampled full_name values in memory."
+      }
+    ]
+  },
+  "limitations": [
+    "Pseudonymization is NOT anonymization; anyone with both raw dataset and secret HMAC key can re-link tokens.",
+    "Longitudinal clinical combinations may remain unique; clinical_research.duckdb must stay behind the k>=10 aggregate API.",
+    "Exact counts >= 10 without differential privacy remain theoretically vulnerable to differencing attacks."
+  ]
+}

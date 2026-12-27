@@ -1,0 +1,157 @@
+{
+  "run_id": "norm_29937a876e63",
+  "staging_run_id": "ing_9951d1817a0e",
+  "run_timestamp_utc": "2026-12-27T18:34:23.354460+00:00",
+  "elapsed_seconds": 11.071,
+  "reference_date": "2026-12-27",
+  "all_tables_reconciled": true,
+  "table_counts": {
+    "patients": {
+      "staged_input_rows": 3539,
+      "normalized_output_rows": 3539,
+      "normalization_rejected_rows": 0,
+      "reconciled": 1
+    },
+    "conditions": {
+      "staged_input_rows": 35874,
+      "normalized_output_rows": 35874,
+      "normalization_rejected_rows": 0,
+      "reconciled": 1
+    },
+    "medications": {
+      "staged_input_rows": 371140,
+      "normalized_output_rows": 371140,
+      "normalization_rejected_rows": 0,
+      "reconciled": 1
+    },
+    "observations": {
+      "staged_input_rows": 1479160,
+      "normalized_output_rows": 1479160,
+      "normalization_rejected_rows": 0,
+      "reconciled": 1
+    }
+  },
+  "date_normalization": {
+    "policy": "literal YYYY-MM-DD calendar dates preserved without timezone conversion; full UTC timestamps retained in private layer",
+    "patients_birth_date_normalized": 3539,
+    "patients_death_date_normalized": 1539,
+    "conditions_start_date_normalized": 35874,
+    "conditions_stop_date_normalized": 13867,
+    "medications_start_timestamps_preserved": 371140,
+    "medications_stop_timestamps_preserved": 359321,
+    "observations_timestamps_preserved": 1479160
+  },
+  "missing_values": {
+    "patients": {
+      "death_date_null": 2000,
+      "marital_null": 292,
+      "zip_null": 1660
+    },
+    "conditions": {
+      "stop_date_null": 22007
+    },
+    "medications": {
+      "stop_date_null": 11819,
+      "reason_code_null": 83208,
+      "reason_description_null": 83208
+    },
+    "observations": {
+      "encounter_raw_id_null": 69531,
+      "unit_raw_null_incl_sentinel": 53370,
+      "literal_null_sentinel_converted": 1539,
+      "value_numeric_null_text_obs": 108308
+    }
+  },
+  "drug_normalization": {
+    "distinct_raw_descriptions": 164,
+    "distinct_canonical_descriptions": 161,
+    "distinct_generic_names": 131,
+    "rows_by_mapping_source": {
+      "PARENTHETICAL_GENERIC": 1,
+      "RULE_PARSED": 369708,
+      "VERIFIED_BRAND_MAP": 1431
+    },
+    "metformin_generic_names_matched": [
+      "metformin"
+    ],
+    "metformin_rows_matched": 28065
+  },
+  "laboratory_normalization": {
+    "unit_status_counts": {
+      "CANONICAL": 1398347,
+      "FLAGGED_SUSPECTED_MISLABEL": 12773,
+      "MISSING_SENTINEL_NULL": 1539,
+      "NOT_APPLICABLE_TEXT": 51831,
+      "SYNONYM_MAPPED": 14670
+    },
+    "multi_description_codes_standardized": 21,
+    "globulin_10834_0_anomaly": {
+      "note": "Preserved raw values and units untouched without multiplying/dividing by 10. Rows labeled 'g/L' show values ~2.0-3.5 (matching g/dL physiological scale) and are flagged POTENTIAL_MISLABELED_UNIT.",
+      "breakdown": [
+        {
+          "unit_raw": "g/L",
+          "unit_normalized": "g/L",
+          "unit_status": "FLAGGED_SUSPECTED_MISLABEL",
+          "rows": 12773,
+          "min": 2.0,
+          "median": 2.7,
+          "max": 3.5
+        },
+        {
+          "unit_raw": "g/dL",
+          "unit_normalized": "g/dL",
+          "unit_status": "CANONICAL",
+          "rows": 10,
+          "min": 2.4,
+          "median": 3.3,
+          "max": 4.0
+        }
+      ]
+    },
+    "hba1c_4548_4": {
+      "total_rows": 31233,
+      "distinct_patients": 1786,
+      "canonical_percent_rows": 31233,
+      "converted_ifcc_mmol_mol_rows": 0,
+      "min_percent": 2.3,
+      "median_percent": 5.4,
+      "max_percent": 9.6,
+      "rows_equal_5_7": 168,
+      "rows_strictly_gt_5_7": 14212
+    }
+  },
+  "data_quality_flags_by_table": {
+    "conditions": {},
+    "medications": {
+      "POST_DEATH_TIMEZONE_BOUNDARY": 141
+    },
+    "observations": {
+      "POST_DEATH_EXPECTED": 2027,
+      "POST_DEATH_TIMEZONE_BOUNDARY": 53,
+      "POTENTIAL_MISLABELED_UNIT": 12773
+    }
+  },
+  "duplicates_summary": {
+    "phase3_ingestion_audit_counts": [
+      {
+        "table": "medications",
+        "reason_code": "STOP_BEFORE_START",
+        "rows": 70
+      },
+      {
+        "table": "observations",
+        "reason_code": "EXACT_DUPLICATE",
+        "rows": 1249
+      }
+    ],
+    "phase4_normalization_rejections": [],
+    "preserved_non_exact_medication_key_overlaps": 93
+  },
+  "uncertainties_and_limitations": [
+    "Globulin (LOINC 10834-0): 12,773 rows labeled g/L have values matching g/dL scale; preserved without scaling pending source-system verification.",
+    "LOINC 5767-9 appears under two distinct concepts ('Appearance of Urine' and 'Odor of Urine'); description_raw is preserved in private layer.",
+    "Post-death medication START rows (+1 day after DEATHDATE) likely reflect UTC vs local timezone boundaries; retained and flagged POST_DEATH_TIMEZONE_BOUNDARY.",
+    "Brand-only drug packs/devices use an explicit verified lookup table (VERIFIED_BRAND_TO_GENERIC); unseen brand-only products in other datasets are retained transparently.",
+    "Synthea source typo 'hydrocholoride' (RxNorm 834357) is explicitly handled in salt modifier stripping."
+  ]
+}
