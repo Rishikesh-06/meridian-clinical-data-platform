@@ -146,5 +146,4 @@ Latest verified run: **`47 passed in 59.34s`** (Python) and **`0` TypeScript err
 
 ---
 
-## AI Usage Disclosure
-This project was developed with AI-assisted coding and documentation tools (Antigravity / Gemini models) under human architectural direction, review, and verification against real pipeline runs and automated tests. All numerical findings, row counts, and test results are computed dynamically by the repository code.
+
