@@ -12,7 +12,6 @@ from typing import Any
 
 import duckdb
 
-from src.analytics.research_query import RQ01_SQL_PATH
 from src.api.db_bootstrap import ensure_research_db_available
 from src.api.privacy_guard import (
     QueryDisclosureTracker,
@@ -26,6 +25,8 @@ from src.api.schemas import (
     GroupedBucket,
 )
 from src.config import DEFAULT_OUTPUT_DIR, MIN_CELL_COUNT
+
+RQ01_SQL_PATH = Path(__file__).resolve().parent / "rq01.sql"
 
 ALLOWED_OPS: dict[str, str] = {
     ">": ">",

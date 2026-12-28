@@ -12,7 +12,6 @@
           "src/analytics/research_query.py",
           "src/config.py",
           "src/logging_setup.py",
-          "output/research/clinical_research.duckdb",
           "output/reports/ingestion_summary.json",
           "output/reports/data_quality_report.json",
           "output/reports/privacy_report.json",
