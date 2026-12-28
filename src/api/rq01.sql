@@ -40,10 +40,9 @@ metformin_records AS (
         is_adult_at_start
     FROM medications
     WHERE start_date IS NOT NULL
-      AND list_contains(
-            list_transform(string_split(lower(trim(generic_name)), '/'), x -> trim(x)),
-            'metformin'
-          )
+      AND (
+            '/' || regexp_replace(lower(trim(generic_name)), '\s*/\s*', '/', 'g') || '/'
+          ) LIKE '%/metformin/%'
 ),
 
 -- Stage 3: Earliest metformin start date per patient

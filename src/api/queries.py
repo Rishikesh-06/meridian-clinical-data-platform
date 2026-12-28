@@ -392,7 +392,9 @@ class ClinicalQueryService:
                 EXISTS (
                     SELECT 1 FROM medications m
                     WHERE m.patient_id = p.patient_id
-                      AND list_contains(list_transform(string_split(lower(trim(m.generic_name)), '/'), x -> trim(x)), ?)
+                      AND (
+                            '/' || regexp_replace(lower(trim(m.generic_name)), '\\s*/\\s*', '/', 'g') || '/'
+                          ) LIKE ('%/' || ? || '/%')
                 )
                 """
             )
