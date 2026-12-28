@@ -67,7 +67,7 @@ export function Layout({
   };
 
   return (
-    <div className="min-h-screen flex bg-canvas">
+    <div className="min-h-screen flex bg-canvas overflow-x-clip">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-obsidian-900 border-r border-obsidian-700 text-slate-300 z-30">
         <div className="flex items-center gap-3 px-6 h-16 border-b border-obsidian-700">
@@ -160,19 +160,26 @@ export function Layout({
           />
           <aside className="relative w-72 max-w-[85vw] bg-obsidian-900 border-r border-obsidian-700 flex flex-col">
             <div className="flex items-center justify-between px-5 h-16 border-b border-obsidian-700">
-              <div className="flex items-center gap-2.5">
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  onGoHome?.();
+                }}
+                className="flex items-center gap-2.5 text-left focus:outline-none"
+                aria-label="Back to Meridian landing page"
+              >
                 <MeridianMark />
                 <span className="font-serif text-lg text-white font-medium">Meridian</span>
-              </div>
+              </button>
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="p-1.5 text-slate-400 hover:text-white"
+                className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white rounded-sm"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="p-3 space-y-1 flex-1">
+            <nav className="p-3 space-y-1 flex-1 overflow-y-auto">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = item.id === activeTab;
@@ -181,7 +188,7 @@ export function Layout({
                     key={item.id}
                     onClick={() => handleSelect(item.id)}
                     className={cn(
-                      'w-full flex items-center gap-3 px-3 py-2.5 rounded-sm text-left text-sm',
+                      'w-full flex items-center gap-3 px-3 py-3 rounded-sm text-left text-sm',
                       active
                         ? 'bg-obsidian-800 text-white border-l-2 border-clinical-500'
                         : 'text-slate-400 hover:text-white'
@@ -193,6 +200,19 @@ export function Layout({
                 );
               })}
             </nav>
+            {onGoHome && (
+              <div className="px-4 py-3.5 border-t border-obsidian-700">
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onGoHome();
+                  }}
+                  className="w-full text-left font-mono text-xs text-clinical-500 hover:text-clinical-100 py-1"
+                >
+                  ← Back to Landing Page
+                </button>
+              </div>
+            )}
           </aside>
         </div>
       )}
@@ -204,7 +224,7 @@ export function Layout({
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-1.5 -ml-1.5 text-ink-700 hover:bg-slate-100 rounded-sm"
+              className="lg:hidden p-2 -ml-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-ink-700 hover:bg-slate-100 rounded-sm"
             >
               <Menu className="w-5 h-5" />
             </button>

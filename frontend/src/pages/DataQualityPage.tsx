@@ -44,7 +44,7 @@ export const DataQualityPage = memo(function DataQualityPage({ data }: { data: D
       />
 
       {/* Top Reconciliation Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border border-line bg-white rounded-md divide-y lg:divide-y-0 lg:divide-x divide-line">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line bg-white rounded-md divide-y lg:divide-y-0 sm:divide-x divide-line">
         {[
           { label: 'Source Rows', value: formatNum(ing.total_source_rows), note: 'Read-only raw CSVs' },
           { label: 'Valid Curated', value: formatNum(ing.total_valid_rows), note: 'Passed all rules' },
@@ -110,18 +110,18 @@ export const DataQualityPage = memo(function DataQualityPage({ data }: { data: D
           </h3>
           <div className="h-[240px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={unitChart} layout="vertical" margin={{ left: 20, right: 20 }}>
+              <BarChart data={unitChart} layout="vertical" margin={{ left: 4, right: 16 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E7EE" horizontal={false} />
                 <XAxis
                   type="number"
-                  tick={{ fontSize: 11, fill: '#64748B' }}
+                  tick={{ fontSize: 10.5, fill: '#64748B' }}
                   tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
                 />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  width={180}
-                  tick={{ fontSize: 10.5, fill: '#374151' }}
+                  width={126}
+                  tick={{ fontSize: 9.5, fill: '#374151' }}
                 />
                 <Tooltip
                   formatter={(v: number) => formatNum(v)}

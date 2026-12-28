@@ -30,15 +30,15 @@ export const PrivacyCenterPage = memo(function PrivacyCenterPage({ data }: { dat
       {/* Visual Privacy Transformation Architecture */}
       <Panel className="p-6 sm:p-8 space-y-5">
         <Eyebrow>Privacy Architecture Pipeline</Eyebrow>
-        <div className="grid grid-cols-1 md:grid-cols-9 gap-2 items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-stretch lg:gap-2 gap-3">
           {flowSteps.map((step, i) => (
             <React.Fragment key={step.label}>
-              <div className={`md:col-span-1 lg:col-span-1 border rounded-sm p-3.5 text-center ${step.tone}`} style={{ gridColumn: 'span 1' }}>
-                <p className="font-mono text-xs font-semibold leading-tight">{step.label}</p>
+              <div className={`lg:flex-1 min-w-0 border rounded-sm p-3.5 text-center flex flex-col justify-center ${step.tone}`}>
+                <p className="font-mono text-xs font-semibold leading-tight break-words">{step.label}</p>
                 <p className="text-[10.5px] opacity-80 mt-1 leading-tight">{step.sub}</p>
               </div>
               {i < flowSteps.length - 1 && (
-                <div className="hidden md:flex justify-center">
+                <div className="hidden lg:flex items-center justify-center shrink-0">
                   <ArrowRight className="w-4 h-4 text-ink-400" />
                 </div>
               )}

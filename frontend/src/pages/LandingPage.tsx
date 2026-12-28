@@ -79,8 +79,8 @@ export function LandingPage({
             </div>
 
             <h1
-              className="font-serif font-medium tracking-[-0.03em] leading-[1.04] text-obsidian-900"
-              style={{ fontSize: 'clamp(2.65rem, 5.2vw, 4.35rem)' }}
+              className="font-serif font-medium tracking-[-0.03em] leading-[1.06] text-obsidian-900"
+              style={{ fontSize: 'clamp(2.15rem, 5.2vw, 4.35rem)' }}
             >
               Clinical intelligence.
               <span className="block italic text-clinical-700 font-normal mt-1">
@@ -145,7 +145,7 @@ export function LandingPage({
       <section className="max-w-[1220px] mx-auto px-5 sm:px-8 py-4">
         <div
           ref={metricsView.ref}
-          className="glass-panel rounded-2xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/70"
+          className="glass-panel rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-slate-200/70"
         >
           <MetricCell
             target={sourceRows}

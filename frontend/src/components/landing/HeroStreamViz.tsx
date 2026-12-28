@@ -72,9 +72,50 @@ export const HeroStreamViz = memo(function HeroStreamViz({
       ref={outerRef}
       onPointerMove={handleMove}
       onPointerLeave={resetTilt}
-      className={`relative w-full aspect-[16/12] max-w-[600px] mx-auto select-none contain-paint ${paused ? 'viz-paused' : ''}`}
+      className={`relative w-full max-w-[600px] mx-auto select-none contain-paint ${paused ? 'viz-paused' : ''}`}
       aria-label="Animated diagram showing four raw EHR data streams passing through HMAC-SHA256 privacy transformation into protected research insights"
     >
+      {/* Mobile-first compact instrument layout (readable on 320px–639px phones) */}
+      <div className="sm:hidden rounded-xl bg-obsidian-900 border border-white/15 shadow-[0_20px_48px_-20px_rgba(13,21,32,0.4)] p-4 space-y-3 text-white">
+        <div className="flex items-center justify-between border-b border-white/10 pb-2">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-clinical-500" />
+            Transformation Core
+          </span>
+          <span className="font-mono text-[9px] text-slate-400">256-BIT</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {inputs.map((inp) => (
+            <div key={inp.label} className="bg-[#111C2B] border border-[#223247] rounded-md px-2.5 py-2">
+              <p className="font-mono text-[9.5px] font-semibold text-slate-100">{inp.label}</p>
+              <p className="font-mono text-[9px] text-slate-400">{inp.sub}</p>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-center py-1">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#08111D] border border-clinical-500/70 font-mono text-[10px] text-clinical-500 font-semibold">
+            <Lock className="w-3 h-3" />
+            HMAC-SHA256 Privacy Engine
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-2">
+          {outputs.map((out) => (
+            <div
+              key={out.label}
+              className="flex items-center justify-between bg-[#111C2B] rounded-md px-3 py-2 border"
+              style={{ borderColor: `${out.accent}88` }}
+            >
+              <span className="font-mono text-[9.5px] text-slate-300">{out.label}</span>
+              <span className="font-mono text-[11px] font-semibold" style={{ color: out.accent }}>
+                {out.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Full animated scientific SVG for tablet & desktop (>= 640px) */}
+      <div className="hidden sm:block relative w-full aspect-[16/12]">
       {/* Pure CSS radial halo (zero blur-filter GPU cost) */}
       <div
         className="absolute -inset-6 pointer-events-none"
@@ -174,6 +215,7 @@ export const HeroStreamViz = memo(function HeroStreamViz({
             Aggregate-only output
           </span>
         </div>
+      </div>
       </div>
     </div>
   );

@@ -235,14 +235,14 @@ export const RQ01ExplorerPage = memo(function RQ01ExplorerPage({ data }: { data:
           </h3>
           <div className="h-[220px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={sensitivityData} layout="vertical" margin={{ left: 16, right: 24 }}>
+              <BarChart data={sensitivityData} layout="vertical" margin={{ left: 4, right: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E7EE" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 11, fill: '#64748B' }} domain={[0, 80]} />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  width={160}
-                  tick={{ fontSize: 11.5, fill: '#374151' }}
+                  width={126}
+                  tick={{ fontSize: 10.5, fill: '#374151' }}
                 />
                 <Tooltip
                   formatter={(v: number) => `${v} patients`}

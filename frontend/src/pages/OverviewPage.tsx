@@ -101,7 +101,7 @@ export const OverviewPage = memo(function OverviewPage({
             </div>
 
             <div className="pt-1 flex items-baseline gap-3">
-              <span className="font-serif text-6xl sm:text-[72px] leading-none font-medium text-ink-900 font-tabular tracking-tight">
+              <span className="font-serif text-5xl sm:text-[72px] leading-none font-medium text-ink-900 font-tabular tracking-tight">
                 {rqCount !== null ? rqCount : '—'}
               </span>
               <div className="leading-snug pb-1">
@@ -138,7 +138,7 @@ export const OverviewPage = memo(function OverviewPage({
       </section>
 
       {/* Editorial Stat Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 border border-line bg-white rounded-md divide-y lg:divide-y-0 lg:divide-x divide-line">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line bg-white rounded-md divide-y lg:divide-y-0 sm:divide-x divide-line">
         {[
           {
             label: 'Source Records Processed',
