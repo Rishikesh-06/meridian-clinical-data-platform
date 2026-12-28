@@ -13,6 +13,7 @@ from typing import Any
 import duckdb
 
 from src.analytics.research_query import RQ01_SQL_PATH
+from src.api.db_bootstrap import ensure_research_db_available
 from src.api.privacy_guard import (
     QueryDisclosureTracker,
     apply_complementary_suppression,
@@ -52,9 +53,8 @@ class ClinicalQueryService:
         self.disclosure_tracker = QueryDisclosureTracker(k=MIN_CELL_COUNT)
 
     def _connect(self) -> duckdb.DuckDBPyConnection:
-        if not self.research_db_path.exists():
-            raise FileNotFoundError("Research database is not available.")
-        return duckdb.connect(str(self.research_db_path), read_only=True)
+        db_path = ensure_research_db_available(self.research_db_path)
+        return duckdb.connect(str(db_path), read_only=True)
 
     def _read_json_report(self, filename: str) -> dict[str, Any]:
         path = self.reports_dir / filename
