@@ -155,6 +155,3 @@ Latest verified results: **`49 passed`** (Python), **`6/6` bad-input scenarios P
 ## Limitations & Future Scope
 - **Limitations:** Uses synthetic clinical data (findings are descriptive, not causal); production deployment requires OIDC/JWT authentication; disclosure tracking currently resets on backend restart; differential privacy noise is not currently implemented.
 - **Future Scope:** Production-grade authentication and access control; differential privacy; persistent disclosure protection; support for larger real-world clinical datasets; expanded clinical standards and researcher reporting.
-
-## AI Usage Disclosure
-Developed with AI-assisted coding and documentation tools under human architectural direction, verification, and testing. Full details (including what AI got wrong and what was corrected/rejected) are documented in [submission/ONE_PAGE_DESIGN_AND_AI_LOG.md](submission/ONE_PAGE_DESIGN_AND_AI_LOG.md).
