@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -15,12 +16,20 @@ from src.api.schemas import AggregateQueryRequest, AggregateQueryResponse
 from src.config import DEFAULT_OUTPUT_DIR
 from src.logging_setup import get_logger
 
-ALLOWED_ORIGINS = [
+DEFAULT_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:4173",
     "http://127.0.0.1:4173",
 ]
+
+
+def _get_allowed_origins() -> list[str]:
+    env_origins = os.environ.get("CORS_ALLOWED_ORIGINS", "").strip()
+    if not env_origins:
+        return DEFAULT_ALLOWED_ORIGINS
+    extra = [o.strip().rstrip("/") for o in env_origins.split(",") if o.strip()]
+    return list(dict.fromkeys([*DEFAULT_ALLOWED_ORIGINS, *extra]))
 
 
 def create_app(output_dir: Path = DEFAULT_OUTPUT_DIR) -> FastAPI:
@@ -31,14 +40,22 @@ def create_app(output_dir: Path = DEFAULT_OUTPUT_DIR) -> FastAPI:
     )
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=ALLOWED_ORIGINS,
+        allow_origins=_get_allowed_origins(),
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Content-Type", "X-Session-ID"],
     )
 
     service = ClinicalQueryService(output_dir=output_dir)
-    logger = get_logger("cdp.api", log_file=Path(output_dir) / "logs" / "api_audit.jsonl")
+    # Vercel serverless filesystems are read-only outside /tmp; fall back safely.
+    if os.environ.get("VERCEL"):
+        log_file: Path | None = Path("/tmp/api_audit.jsonl")
+    else:
+        log_file = Path(output_dir) / "logs" / "api_audit.jsonl"
+    try:
+        logger = get_logger("cdp.api", log_file=log_file)
+    except OSError:
+        logger = get_logger("cdp.api", log_file=None)
     app.state.query_service = service
 
     @app.exception_handler(Exception)

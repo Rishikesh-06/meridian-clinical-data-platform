@@ -9,6 +9,7 @@ import type {
   RQ01Data,
 } from './types';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
 const SESSION_KEY = 'meridian_research_session_id';
 
 function getSessionId(): string {
@@ -25,7 +26,8 @@ function getSessionId(): string {
 }
 
 async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const resp = await fetch(url, {
+  const fullUrl = `${API_BASE_URL}${url}`;
+  const resp = await fetch(fullUrl, {
     ...init,
     headers: {
       'Content-Type': 'application/json',

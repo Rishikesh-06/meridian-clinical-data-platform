@@ -1,0 +1,6 @@
+# Minimal runtime dependencies for Vercel serverless FastAPI backend.
+# Excludes dev/doc tools (pytest, httpx, matplotlib, reportlab, python-docx) to stay under bundle limits.
+fastapi>=0.115.0
+pydantic>=2.9.0
+duckdb>=1.1.0
+pandas>=2.2.0

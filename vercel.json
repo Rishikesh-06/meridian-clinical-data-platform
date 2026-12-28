@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "250mb",
+        "includeFiles": [
+          "src/api/**",
+          "src/analytics/rq01.sql",
+          "src/analytics/research_query.py",
+          "src/config.py",
+          "src/logging_setup.py",
+          "output/research/clinical_research.duckdb",
+          "output/reports/ingestion_summary.json",
+          "output/reports/data_quality_report.json",
+          "output/reports/privacy_report.json",
+          "output/reports/rq01_analytics_report.json"
+        ],
+        "excludeFiles": [
+          "dataset/**",
+          "output/private/**",
+          "output/logs/**",
+          ".secrets/**",
+          "frontend/**",
+          "tests/**",
+          "submission/**",
+          "docs/**",
+          "**/*.csv"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "api/index.py" }
+  ]
+}
