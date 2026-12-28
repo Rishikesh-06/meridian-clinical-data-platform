@@ -144,10 +144,7 @@ Latest verified results: **`49 passed`** (Python), **`6/6` bad-input scenarios P
 ---
 
 ## Submission Documents
-- [Project Proposal (PDF)](submission/Meridian_Project_Proposal.pdf) · [DOCX](submission/Meridian_Project_Proposal.docx)
-- [One-Page Design & AI Usage Log](submission/ONE_PAGE_DESIGN_AND_AI_LOG.md)
-- [Original Problem 3 PDF Compliance Audit](submission/ORIGINAL_PDF_COMPLIANCE_AUDIT.md)
-- [Demo Video Script](submission/DEMO_VIDEO_SCRIPT.md) · [Shotlist](submission/DEMO_VIDEO_SHOTLIST.md) · [Checklist](submission/DEMO_VIDEO_CHECKLIST.md)
+- [Project Proposal (PDF)](submission/Meridian_Project_Proposal.pdf)
 - [Phase 7.1 Security Audit](docs/SECURITY_AUDIT_PHASE71.md) · [Privacy Design](docs/PRIVACY_DESIGN.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ---
